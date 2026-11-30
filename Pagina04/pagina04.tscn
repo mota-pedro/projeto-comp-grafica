@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://cqs0sp26q5bjj"]
+
+[ext_resource type="Texture2D" uid="uid://bmlb37d0ksoo7" path="res://Assets/Pagina 4 - Estado 1.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://bge2ilavd16ck" path="res://Assets/Botão Anterior.png" id="2_prev"]
+[ext_resource type="Texture2D" uid="uid://bv7ly1ca510sl" path="res://Assets/Botão Narração.png" id="3_narr"]
+[ext_resource type="Texture2D" uid="uid://55ytkqj7in3v" path="res://Assets/Botão Proximo.png" id="4_next"]
+[ext_resource type="Script" uid="uid://dbya8yu76wbwg" path="res://Pagina04/pagina04.gd" id="5_script"]
+[ext_resource type="VideoStream" uid="uid://bicv35kopqcf5" path="res://Assets/video_agua.ogv" id="6_video_agua"]
+[ext_resource type="VideoStream" uid="uid://d4l8460lo502i" path="res://Assets/video_cortica.ogv" id="7_video_cortica"]
+[ext_resource type="Texture2D" uid="uid://bjfwwryrph7jm" path="res://Assets/copo.png" id="8_copo"]
+[ext_resource type="Texture2D" uid="uid://caqns0q7dtypj" path="res://Assets/cortica.png" id="9_cortica"]
+[ext_resource type="Texture2D" uid="uid://cu6oeom5vvf86" path="res://Assets/pedra.png" id="10_pedra"]
+
+[sub_resource type="CircleShape2D" id="CorticaDragArea"]
+radius = 72.0
+
+[sub_resource type="CircleShape2D" id="PedraDragArea"]
+radius = 72.0
+
+[node name="Pagina04" type="Node2D" unique_id=1757438901]
+script = ExtResource("5_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1902792020]
+position = Vector2(384, 512)
+texture = ExtResource("1_bg")
+
+[node name="Copo" type="Sprite2D" parent="." unique_id=2000786741]
+z_index = 1
+position = Vector2(384, 650)
+texture = ExtResource("8_copo")
+
+[node name="Cortica" type="Area2D" parent="." unique_id=1989605352]
+z_index = 2
+position = Vector2(190, 650)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Cortica" unique_id=276554461]
+texture = ExtResource("9_cortica")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cortica" unique_id=249447889]
+shape = SubResource("CorticaDragArea")
+
+[node name="Pedra" type="Area2D" parent="." unique_id=379189942]
+z_index = 2
+position = Vector2(578, 650)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Pedra" unique_id=2051208334]
+texture = ExtResource("10_pedra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pedra" unique_id=1351405658]
+shape = SubResource("PedraDragArea")
+
+[node name="Video Agua" type="VideoStreamPlayer" parent="." unique_id=813824769]
+visible = false
+z_index = 20
+offset_left = 144.0
+offset_top = 522.0
+offset_right = 629.56964
+offset_bottom = 796.0
+stream = ExtResource("6_video_agua")
+speed_scale = 1.5
+expand = true
+
+[node name="Video Cortica" type="VideoStreamPlayer" parent="." unique_id=1980596644]
+visible = false
+z_index = 20
+offset_left = 144.0
+offset_top = 522.0
+offset_right = 629.56964
+offset_bottom = 796.0
+stream = ExtResource("7_video_cortica")
+speed_scale = 1.5
+expand = true
+
+[node name="Button Anterior" type="Button" parent="." unique_id=284055842]
+offset_left = 52.0
+offset_top = 918.0
+offset_right = 232.0
+offset_bottom = 980.0
+icon = ExtResource("2_prev")
+flat = true
+
+[node name="Button Narração" type="Button" parent="." unique_id=1866620106]
+offset_left = 267.0
+offset_top = 918.0
+offset_right = 500.0
+offset_bottom = 980.0
+icon = ExtResource("3_narr")
+flat = true
+
+[node name="Button Proximo" type="Button" parent="." unique_id=984630265]
+offset_left = 535.0
+offset_top = 918.0
+offset_right = 715.0
+offset_bottom = 980.0
+icon = ExtResource("4_next")
+flat = true

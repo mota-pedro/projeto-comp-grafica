@@ -16,7 +16,7 @@ var transitioning := false
 
 func _ready() -> void:
 	$"Button Anterior".pressed.connect(func(): get_tree().change_scene_to_file("res://Capa/capa.tscn"))
-	$"Button Proximo".pressed.connect(func(): get_tree().change_scene_to_file("res://Referencias/referencias.tscn"))
+	$"Button Proximo".pressed.connect(func(): get_tree().change_scene_to_file("res://Pagina03/pagina03.tscn"))
 	$Object.input_event.connect(_on_object_input_event)
 	_show_state(0, false)
 

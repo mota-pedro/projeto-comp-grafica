@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bwm6cl3k5il05"]
+
+[ext_resource type="Texture2D" uid="uid://bsoslp7b2pw3k" path="res://Assets/Pagina 3  - Estado 1.png" id="1_qpqmn"]
+[ext_resource type="Texture2D" uid="uid://bge2ilavd16ck" path="res://Assets/Botão Anterior.png" id="2_055qo"]
+[ext_resource type="Texture2D" uid="uid://bv7ly1ca510sl" path="res://Assets/Botão Narração.png" id="3_e3ql0"]
+[ext_resource type="Texture2D" uid="uid://55ytkqj7in3v" path="res://Assets/Botão Proximo.png" id="4_ob5dg"]
+[ext_resource type="Script" uid="uid://cdgkvmwhc6uge" path="res://Pagina03/pagina03.gd" id="5_script"]
+[ext_resource type="VideoStream" uid="uid://bicv35kopqcf5" path="res://Assets/video_agua.ogv" id="6_video_agua"]
+[ext_resource type="VideoStream" uid="uid://c04as6pfuw1so" path="res://Assets/video_balanca.ogv" id="7_video_balanca"]
+
+[node name="Pagina03" type="Node2D" unique_id=22716579]
+script = ExtResource("5_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=353325159]
+position = Vector2(384, 512)
+texture = ExtResource("1_qpqmn")
+
+[node name="Video Agua" type="VideoStreamPlayer" parent="." unique_id=2112895225]
+offset_left = 32.0
+offset_top = 560.0
+offset_right = 376.0
+offset_bottom = 754.0
+stream = ExtResource("6_video_agua")
+speed_scale = 1.5
+expand = true
+
+[node name="Video Balanca" type="VideoStreamPlayer" parent="." unique_id=164056772]
+offset_left = 392.0
+offset_top = 560.0
+offset_right = 736.0
+offset_bottom = 754.0
+stream = ExtResource("7_video_balanca")
+speed_scale = 1.5
+expand = true
+
+[node name="Button Anterior" type="Button" parent="." unique_id=1056919292]
+offset_left = 52.0
+offset_top = 918.0
+offset_right = 232.0
+offset_bottom = 980.0
+icon = ExtResource("2_055qo")
+flat = true
+
+[node name="Button Narração" type="Button" parent="." unique_id=1640429649]
+offset_left = 267.0
+offset_top = 918.0
+offset_right = 500.0
+offset_bottom = 980.0
+icon = ExtResource("3_e3ql0")
+flat = true
+
+[node name="Button Proximo" type="Button" parent="." unique_id=143238803]
+offset_left = 535.0
+offset_top = 918.0
+offset_right = 715.0
+offset_bottom = 980.0
+icon = ExtResource("4_ob5dg")
+flat = true

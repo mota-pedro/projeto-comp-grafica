@@ -1,0 +1,58 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Pagina 5  - Estado 1.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Botão Anterior.png" id="2_prev"]
+[ext_resource type="Texture2D" path="res://Assets/Botão Narração.png" id="3_narr"]
+[ext_resource type="Texture2D" path="res://Assets/Botão Proximo.png" id="4_next"]
+[ext_resource type="Script" path="res://Pagina05/pagina05.gd" id="5_script"]
+[ext_resource type="Texture2D" path="res://Assets/Pagina 5  - Estado 2.png" id="6_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Pagina 5  - Estado 3.png" id="7_bg"]
+[ext_resource type="Texture2D" path="res://Assets/gelo.png" id="8_ice"]
+[ext_resource type="Texture2D" path="res://Assets/agua.png" id="9_water"]
+[ext_resource type="Texture2D" path="res://Assets/vapor.png" id="10_steam"]
+
+[sub_resource type="CircleShape2D" id="ObjectClickArea"]
+radius = 140.0
+
+[node name="Pagina05" type="Node2D"]
+script = ExtResource("5_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(384, 512)
+texture = ExtResource("1_bg")
+
+[node name="Object" type="Area2D" parent="."]
+position = Vector2(384, 620)
+input_pickable = true
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Object"]
+texture = ExtResource("8_ice")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Object"]
+shape = SubResource("ObjectClickArea")
+
+[node name="Button Anterior" type="Button" parent="."]
+offset_left = 52.0
+offset_top = 918.0
+offset_right = 232.0
+offset_bottom = 980.0
+icon = ExtResource("2_prev")
+flat = true
+
+[node name="Button Narração" type="Button" parent="."]
+offset_left = 267.0
+offset_top = 918.0
+offset_right = 500.0
+offset_bottom = 980.0
+icon = ExtResource("3_narr")
+flat = true
+
+[node name="Button Proximo" type="Button" parent="."]
+offset_left = 535.0
+offset_top = 918.0
+offset_right = 715.0
+offset_bottom = 980.0
+icon = ExtResource("4_next")
+flat = true
