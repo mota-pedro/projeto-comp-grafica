@@ -13,12 +13,22 @@ var pointer_index := -1
 var active_video_id := ""
 
 func _ready() -> void:
-	$"Button Anterior".pressed.connect(func(): get_tree().change_scene_to_file("res://Pagina03/pagina03.tscn"))
-	$"Button Proximo".pressed.connect(func(): get_tree().change_scene_to_file("res://Pagina05/pagina05.tscn"))
+	BookAudio.enter_page(4, 1)
+	BookAudio.bind_narration_button($"Button Narração")
+	$"Button Anterior".pressed.connect(_on_previous_pressed)
+	$"Button Proximo".pressed.connect(_on_next_pressed)
 	$Cortica.input_event.connect(_on_draggable_input_event.bind("cortica"))
 	$Pedra.input_event.connect(_on_draggable_input_event.bind("pedra"))
 	$"Video Agua".finished.connect(_on_video_finished.bind("agua"))
 	$"Video Cortica".finished.connect(_on_video_finished.bind("cortica"))
+
+func _on_previous_pressed() -> void:
+	BookAudio.play_button_sound("anterior")
+	get_tree().change_scene_to_file("res://Pagina03/pagina03.tscn")
+
+func _on_next_pressed() -> void:
+	BookAudio.play_button_sound("proximo")
+	get_tree().change_scene_to_file("res://Pagina05/pagina05.tscn")
 
 func _on_draggable_input_event(_viewport: Node, event: InputEvent, _shape_index: int, object_id: String) -> void:
 	if active_video_id != "" or dragging_id != "":

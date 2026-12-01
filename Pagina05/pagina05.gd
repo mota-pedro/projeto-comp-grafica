@@ -15,10 +15,20 @@ var state := 0
 var transitioning := false
 
 func _ready() -> void:
-	$"Button Anterior".pressed.connect(func(): get_tree().change_scene_to_file("res://Pagina04/pagina04.tscn"))
-	$"Button Proximo".pressed.connect(func(): get_tree().change_scene_to_file("res://Referencias/referencias.tscn"))
+	BookAudio.enter_page(5, 3)
+	BookAudio.bind_narration_button($"Button Narração")
+	$"Button Anterior".pressed.connect(_on_previous_pressed)
+	$"Button Proximo".pressed.connect(_on_next_pressed)
 	$Object.input_event.connect(_on_object_input_event)
 	_show_state(0, false)
+
+func _on_previous_pressed() -> void:
+	BookAudio.play_button_sound("anterior")
+	get_tree().change_scene_to_file("res://Pagina04/pagina04.tscn")
+
+func _on_next_pressed() -> void:
+	BookAudio.play_button_sound("proximo")
+	get_tree().change_scene_to_file("res://Referencias/referencias.tscn")
 
 func _on_object_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -39,6 +49,8 @@ func _advance_state() -> void:
 
 func _show_state(next_state: int, animate_in: bool) -> void:
 	state = next_state
+	if animate_in:
+		BookAudio.set_page_state(state + 1)
 	$Background.texture = BACKGROUNDS[state]
 	$Object.position = Vector2(384, 620)
 	var sprite: Sprite2D = $Object/Sprite
